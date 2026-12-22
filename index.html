@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://intervals.icu; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ride Coach">
+<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<title>Ride Coach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="core/style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="banner" id="notice" role="status" hidden></div>
+
+  <section id="welcome" hidden>
+    <h1>Ride Coach</h1>
+    <p class="sub">Plans your next Zwift workout from your recent rides.</p>
+    <div class="card">
+      <h2>Connect Intervals.icu</h2>
+      <ol class="notes">
+        <li>Create a free account at <a href="https://intervals.icu" target="_blank" rel="noopener">intervals.icu</a>.</li>
+        <li>In its Settings, connect Zwift and turn on both activity download and workout upload.</li>
+        <li>Near the bottom of Settings, find your API key and paste it here.</li>
+      </ol>
+      <form id="connect"><label for="key">API key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="primary wide">Connect</button><p class="msg" id="connectMsg" role="status"></p></form>
+      <p class="sub">The key stays on this phone and is only sent to Intervals.icu. It gives access to your account there, so do not share it.</p>
+    </div>
+    <button class="wide" id="tryDemo">Look around with simulated rides</button>
+  </section>
+
+  <section id="today" hidden>
+    <h1>Today</h1>
+    <div class="card" id="plannedCard"><h2>Planned workouts</h2><div id="planned"></div></div>
+    <form class="card fields" id="ask">
+      <label>Day<input type="date" id="day" required></label>
+      <label>Minutes<input type="number" inputmode="numeric" id="minutes" min="15" max="300" required></label>
+      <label>Feeling<select id="feel"><option value="tired">Tired</option><option value="ok" selected>OK</option><option value="fresh">Fresh</option></select></label>
+      <label>Goal<select id="goal"></select></label>
+    </form>
+    <div class="card"><h2>Why this workout</h2><ul class="notes" id="why"></ul></div>
+    <div class="card" id="coachCard"></div>
+  </section>
+
+  <section id="build" hidden>
+    <h1>Build</h1>
+    <form class="card" id="buildForm">
+      <label for="text">What do you want to ride?</label>
+      <textarea id="text" rows="2" maxlength="1000" placeholder="45 min, legs tired, want threshold work"></textarea>
+      <div class="examples" id="examples"></div>
+      <button class="primary wide">Build workout</button>
+      <p class="msg" id="buildMsg" role="status"></p>
+    </form>
+    <div id="buildResult" hidden>
+      <div class="card fields"><label>Day<input type="date" id="buildDay" required></label>
+        <label for="scale">Power: <b id="scaleText">100%</b><input id="scale" type="range" min="80" max="115" value="100"></label></div>
+      <div class="card" id="buildCard"></div>
+    </div>
+  </section>
+
+  <section id="fitness" hidden>
+    <h1>Fitness</h1>
+    <div class="card"><div id="stats"></div><p id="ftpNote"></p></div>
+    <div class="card"><h2>Fitness and fatigue</h2><p class="sub">42-day and 7-day averages of training load.</p><div id="load"></div><div id="loadLegend"></div></div>
+    <div class="card"><h2>Best power</h2><p class="sub">Last 90 days.</p><div id="curve"></div><div id="curveLegend"></div></div>
+    <div class="card" id="rideCard" hidden><h2 id="rideTitle"></h2><p class="sub" id="rideSub"></p><div id="ridePower"></div><div id="rideHr"></div></div>
+    <div class="card"><h2>Recent rides</h2><div id="rides"></div></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Settings</h1>
+    <div class="card"><h2>Connection</h2><div id="connection"></div><div class="row"><button id="resync" class="primary">Sync now</button><button id="disconnect">Disconnect</button></div><p class="msg" id="settingsMsg" role="status"></p></div>
+    <div class="card"><h2>FTP</h2><p id="ftpInfo"></p></div>
+  </section>
+</main>
+<nav id="tabs" hidden aria-label="Main"><button data-tab="today">Today</button><button data-tab="build">Build</button><button data-tab="fitness">Fitness</button><button data-tab="settings">Settings</button></nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>
